@@ -17,13 +17,25 @@ Matter group (multicast) commands for Home Assistant: all lights in a group reac
 - **Lights only.** On, off, brightness, colour temperature, and hue and saturation.
 - **No automated tests.** `groupcast.mjs selftest` builds one message and decrypts it again, and `groupcast.mjs vectors` prints fixed test vectors. That is all.
 - **The tool was only run on Windows**, with Node.js 22. The interface selection for Linux and macOS follows the Node.js documentation but was not run. The `matterServerUrl` setting was not run either.
-- **Not affiliated** with Home Assistant, the Connectivity Standards Alliance, Signify or Google. If Home Assistant gains official Matter group support, use that instead.
+- **A stopgap.** Official support is on its way; see [Official support](#official-support). Once Home Assistant can create and command Matter groups itself, use that instead.
+- **Not affiliated** with Home Assistant, the Connectivity Standards Alliance, Signify or Google.
 
 ## The problem
 
 Home Assistant's Matter integration commands lights one at a time. A light group of 12 Matter bulbs gets 12 separate commands, each of which is sent, routed through the Thread network and acknowledged on its own. The bulbs switch one after another, like popcorn.
 
-Matter has an answer to this in the specification: group messages. One message is addressed to a group instead of a device, and every member acts on it. At the time of writing, Home Assistant and its Matter Server did not offer a way to send them.
+Matter has an answer to this in the specification: group messages. One message is addressed to a group instead of a device, and every member acts on it. Home Assistant does not offer them yet.
+
+### Official support
+
+This is the state in December 2026, checked on Home Assistant OS 2026.12 with the Matter Server add-on 9.3.0 (Matter Server 1.5.5):
+
+- **The Matter Server can send a group message.** Since version 1.5, `device_command` and `write_attribute` multicast to a group when they are given a Group Node ID instead of a node id.
+- **It cannot set a group up.** The server has no command to put a group key on the controller, so such a command fails with `No group key set found for groupId ...`. Creating and managing groups is tracked in [matter-js/matterjs-server#635](https://github.com/matter-js/matterjs-server/issues/635).
+- **Home Assistant does not expose groups.** The Matter integration has no group entity and no group service.
+- **Matter 1.6.1 adds a Groupcast cluster** for managing group membership on the device. The official work ([OpenHomeFoundation/roadmap#216](https://github.com/OpenHomeFoundation/roadmap/issues/216)) is built around it. The bulbs in the test home report Matter 1.4.1 and do not have that cluster. They do accept the group messages that have been in the specification since Matter 1.0, which is what this project sends.
+
+Until those pieces are in place, this project does the whole job itself: it provisions the bulbs, builds the message and puts it on the network.
 
 ## How it works
 
