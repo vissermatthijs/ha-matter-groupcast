@@ -1,0 +1,18 @@
+# Secrets and per-home settings: never commit these.
+state.json
+state.*.json
+groupcast.config.json
+secrets.yaml
+.env
+.env.*
+
+# Dependencies and build leftovers
+node_modules/
+__pycache__/
+*.pyc
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

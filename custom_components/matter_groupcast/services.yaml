@@ -1,0 +1,70 @@
+turn_on:
+  name: Turn on group
+  description: >
+    Sends one Matter group command so that every bulb in the group reacts at the
+    same moment. With a brightness it dims to that level, with a colour it also
+    changes colour. Bulbs that missed it are corrected individually afterwards.
+  fields:
+    brightness:
+      name: Brightness
+      description: Brightness, 1 to 255.
+      selector:
+        number:
+          min: 1
+          max: 255
+    color_temp_kelvin:
+      name: Colour temperature
+      description: Colour temperature in kelvin.
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+    hs_color:
+      name: Colour
+      description: Hue (0-360) and saturation (0-100).
+      example: "[30, 80]"
+      selector:
+        object:
+    transition:
+      name: Transition
+      description: Fade time in seconds.
+      selector:
+        number:
+          min: 0
+          max: 60
+          step: 0.1
+          unit_of_measurement: s
+    verify:
+      name: Check afterwards
+      description: >
+        Compare every bulb with what was asked a few seconds later and correct
+        the ones that differ. Switch off for effects that change the lights
+        every few seconds.
+      default: true
+      selector:
+        boolean:
+
+turn_off:
+  name: Turn off group
+  description: Sends one Matter group command that switches every bulb in the group off together.
+
+debug_send:
+  name: Diagnostic send
+  description: >
+    For troubleshooting only. Sends one datagram to the group address over a
+    chosen link layer (udp, multicast, broadcast or a MAC address), without the
+    follow-up check. Without a brightness it sends a harmless marker text.
+  fields:
+    via:
+      name: Link layer
+      required: true
+      example: broadcast
+      selector:
+        text:
+    brightness:
+      name: Brightness
+      selector:
+        number:
+          min: 1
+          max: 255

@@ -1,0 +1,12 @@
+{
+  "domain": "matter_groupcast",
+  "name": "Matter Groupcast",
+  "version": "1.0.0",
+  "documentation": "https://github.com/vissermatthijs/ha-matter-groupcast",
+  "issue_tracker": "https://github.com/vissermatthijs/ha-matter-groupcast/issues",
+  "codeowners": ["@vissermatthijs"],
+  "dependencies": ["network"],
+  "requirements": [],
+  "iot_class": "local_push",
+  "integration_type": "service"
+}

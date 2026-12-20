@@ -1,0 +1,9 @@
+{
+  "haUrl": "http://homeassistant.local:8123",
+  "groupId": 1,
+  "groupName": "Groupcast",
+  "keysetId": 1,
+  "lightEndpoint": 1,
+  "sourceNodeId": 990001,
+  "interface": ""
+}
